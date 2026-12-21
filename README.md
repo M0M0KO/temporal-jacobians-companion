@@ -1,12 +1,22 @@
 # Temporal Jacobians
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat)](#getting-started)
+[![Release](https://img.shields.io/github/v/release/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/releases)
+[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE)
+[![Browser demo](https://img.shields.io/badge/demo-browser-7353ba?style=flat)](https://m0m0ko.github.io/temporal-jacobians-companion/)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/forks)
+
 [中文](README.zh-CN.md) · [Browser companion](https://m0m0ko.github.io/temporal-jacobians-companion/) · [Archived results](source-data/analysis_summary.json) · [Task-fMRI guide](docs/task-fmri.md)
 
-Code and browser companion for *From prediction to mechanism in psychoradiology: validation of recurrent neural networks using temporal Jacobians*.
+This repository contains code and supporting materials for the following manuscript.
 
-## Research question
+**From prediction to mechanism in psychoradiology: validation of recurrent neural networks using temporal Jacobians**
 
-If a recurrent model predicts behavior and the output changes caused by perturbing its own state, has it recovered the dynamics that generated the data?
+## Overview
+
+We compared fitted recurrent models with the systems that generated the observations. Although the models predicted responses to perturbations, they met every recovery criterion in only 3 of 60 simulated cohorts.
 
 We test behavioral prediction, model-intervention prediction and generator recovery separately. This repository provides temporal Jacobian calculations, interactive checks of public results and tools for event-aligned task-fMRI encoding.
 
@@ -20,7 +30,7 @@ We test behavioral prediction, model-intervention prediction and generator recov
 
 These results distinguish prediction of model responses from recovery of the generator. Human evidence comes from behavior; the task-fMRI tools provide a simulated example and an interface for new data. See the [summary](source-data/analysis_summary.json) and [equivalence table](source-data/figure4b_architecture_equivalence.csv).
 
-## Quick start
+## Getting started
 
 ### Explore the results in a browser
 
@@ -65,7 +75,15 @@ The second command uses multiple prepared runs and a predictor table. See the [t
 
 Events are matched by ID. Models are fit on development participants and scored on distinct held-out participants, with participant-level intervals. Fix regularization, feature definitions and state covariance before opening held-out results. Preprocessing, registration, atlas coverage and QC belong to the data-analysis workflow.
 
-## Reproduction coverage
+## Figures and analyses
+
+[Analysis guide](docs/task-fmri.md) · Use the browser to explore archived results. The Python demo uses simulated data.
+
+| Figure or analysis | Figure, code or method | Source |
+| --- | --- | --- |
+| RNN | [index.html](index.html) | [analysis_summary.json](source-data/analysis_summary.json) |
+
+## Reproduction scope
 
 | Component | Included here | Additional inputs |
 | --- | --- | --- |
@@ -83,7 +101,7 @@ Events are matched by ID. Models are fit on development participants and scored 
 | [`src/temporal_jacobians/`](src/temporal_jacobians/) | Jacobians, geometry, event estimation and encoding comparisons |
 | [`docs/task-fmri.md`](docs/task-fmri.md) | Task-fMRI input contract and Python interface |
 
-## Data
+## Data availability
 
 Public tables and summary fields come from [the original code and data repository at commit 6233df2](https://github.com/pwa209/Temporal-Jacobians-predict-fitted-model-interventions-without-recovering-known-latent-dynamics/tree/6233df2584e2176fe65794a3b741c8bda2c98605). Run `python build_browser.py` from the source root to regenerate the browser page from these tables.
 
@@ -94,3 +112,7 @@ Cite the study using the manuscript title above. When citing code or the browser
 ## License
 
 Code and software documentation are available under the [MIT License](LICENSE). Archived results in `source-data/` and their copies embedded in `index.html` retain the terms of their original source.
+
+## Contact
+
+For questions about this repository, see the public contact information on the [maintainer’s profile](https://github.com/M0M0KO).
