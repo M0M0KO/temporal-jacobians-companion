@@ -1,12 +1,22 @@
 # Temporal Jacobians｜时间雅可比
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat)](#快速上手)
+[![Release](https://img.shields.io/github/v/release/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/releases)
+[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE)
+[![Browser demo](https://img.shields.io/badge/demo-browser-7353ba?style=flat)](https://m0m0ko.github.io/temporal-jacobians-companion/)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/forks)
+
 [English](README.md) · [在线交互页面](https://m0m0ko.github.io/temporal-jacobians-companion/) · [归档结果](source-data/analysis_summary.json) · [任务 fMRI 使用说明](docs/task-fmri.md)
 
-论文 *From prediction to mechanism in psychoradiology: validation of recurrent neural networks using temporal Jacobians* 的配套代码与交互页面。
+本仓库提供以下文稿的配套代码和材料。
 
-## 研究问题
+**From prediction to mechanism in psychoradiology: validation of recurrent neural networks using temporal Jacobians**
 
-循环模型能够预测行为，也能预测对自身状态施加扰动后的输出变化，这是否说明它恢复了产生数据的真实动力学？
+## 研究概述
+
+我们比较拟合后的循环模型与生成观测数据的系统。模型能预测扰动后的响应，但在 60 个模拟队列中，只有 3 个满足全部机制恢复标准。
 
 我们分别检验行为预测、模型内干预预测和生成机制恢复。仓库提供时间雅可比计算、公开结果的交互复核，以及事件对齐任务 fMRI 编码分析工具。
 
@@ -65,6 +75,14 @@ temporal-jacobians compare --betas run1.npz run2.npz run3.npz run4.npz --predict
 
 模型按事件 ID 精确对齐，在开发参与者上拟合，在独立留出参与者上评分；区间以参与者为统计单位。正则化参数、特征定义和状态协方差在读取留出结果前固定。预处理、空间配准、图谱覆盖和 QC 由数据分析流程负责。
 
+## 图表与分析
+
+[分析指南](docs/task-fmri.md) · 交互页面展示归档结果。Python 示例使用模拟数据。
+
+| 图号或分析 | 图件、代码或方法 | 来源 |
+| --- | --- | --- |
+| RNN | [index.html](index.html) | [analysis_summary.json](source-data/analysis_summary.json) |
+
 ## 复现范围
 
 | 内容 | 仓库提供 | 其他所需输入 |
@@ -83,7 +101,7 @@ temporal-jacobians compare --betas run1.npz run2.npz run3.npz run4.npz --predict
 | [`src/temporal_jacobians/`](src/temporal_jacobians/) | 雅可比、几何特征、事件估计和编码比较 |
 | [`docs/task-fmri.md`](docs/task-fmri.md) | 任务 fMRI 输入契约和 Python 接口 |
 
-## 数据
+## 数据获取
 
 公开表与汇总字段来自[原始代码与数据仓库的固定提交 6233df2](https://github.com/pwa209/Temporal-Jacobians-predict-fitted-model-interventions-without-recovering-known-latent-dynamics/tree/6233df2584e2176fe65794a3b741c8bda2c98605)。在源码根目录运行 `python build_browser.py` 可从这些表重新生成交互页面。
 
@@ -94,3 +112,7 @@ temporal-jacobians compare --betas run1.npz run2.npz run3.npz run4.npz --predict
 ## 许可
 
 代码与软件文档采用 [MIT 许可证](LICENSE)。`source-data/` 中的归档结果及嵌入 `index.html` 的副本遵循原始来源条款。
+
+## 联系与反馈
+
+如有代码或复现问题，请查看[维护者主页](https://github.com/M0M0KO)公布的联系方式。

@@ -1,5 +1,9 @@
 # Task-fMRI input and Python interface
 
+[English](../README.md) · [中文](../README.zh-CN.md)
+
+Use the browser to explore archived results. The Python demo uses simulated data.
+
 [README](../README.md) · [中文概览](../README.zh-CN.md)
 
 
