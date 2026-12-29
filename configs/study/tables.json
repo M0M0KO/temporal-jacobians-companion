@@ -1,0 +1,15 @@
+{
+  "manuscript/source-data/figure2a_recovery_rates.csv": "9d579adb015c5cc5e054ae20a7c9630148b23678533371a3b9bf70094ff01ad1",
+  "manuscript/source-data/figure2b_selected_dimension.csv": "6f8a977bb42a1a946650862e6ccbe7787b3b0d2dc76b628736d3e4be2103e12c",
+  "manuscript/source-data/figure2c_recovered_j_rank.csv": "790500fe0d96f6b9cec1ea46484760e4b8f58855120ad35ee7073c3404e0bca9",
+  "manuscript/source-data/figure2d_output_influence_overlap.csv": "40cd2e9d75f0e891e4aae8b6c933f745919b5e8f3af16dbe29d5061f7f258221",
+  "manuscript/source-data/figure3a_3b_a002_cohort_metrics.csv": "fe482a0c49cfe834a75a990319e102064e17625079d0a2f5686cbbdc29aa817a",
+  "manuscript/source-data/figure3c_component_rates.csv": "29a631a1f730bf48f671463d86a0ea29657c06614c146f7e52357cb9fd2f439e",
+  "manuscript/source-data/figure3d_confirmatory_development_rates.csv": "ae76f6c73f548b8ece0b1f555f512d29343ad2c714220bbb1ca6228fbba452e5",
+  "manuscript/source-data/figure4a_capacity_mean_loss.csv": "4d4a4ec5868d75fa682d974b39a2dbfe99b8a4fd960fe99031fcf7a928c0da02",
+  "manuscript/source-data/figure4a_reference_mean_loss.csv": "c8dcd773063337b6ffcd06801ba58275d1fb1fdb277d3ac06f23888ed9f6fd73",
+  "manuscript/source-data/figure4b_architecture_equivalence.csv": "87694c71af3d22592df190953f70480d16287b6dc61cf6e733dceec0453177a7",
+  "manuscript/source-data/figure5a_model_influence_rank.csv": "45ee35bc23d739acea938f98dea96f93ccffaa1f684185e34f925dce23b30fb9",
+  "manuscript/source-data/figure5b_task_rank_summary.csv": "9a23df112995e012f3658f187a7382352deda61adcb6f0297334657cb833624b",
+  "manuscript/source-data/figure5c_gate_criteria.csv": "4743bae88b22fa0759907929668dba523f015d2270b4e0e9f28e890763b1fe7d"
+}

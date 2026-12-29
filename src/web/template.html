@@ -19,7 +19,8 @@
   select, input { padding: .3rem; font: inherit; }
   input { width: 5rem; }
   table { border-collapse: collapse; width: 100%; margin: 1rem 0 0; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: .42rem .35rem; border-bottom: 1px solid #e0e7e6; }
+  th, td { text-align: left; padding: .42rem .35rem; border-bottom: 1px solid #e0e7e6; overflow-wrap: anywhere; }
+  [aria-live] { overflow-x: auto; }
   th { font-size: .88rem; }
   .caption { color: #4e666c; font-size: .88rem; }
   a { color: #0b5967; text-underline-offset: .15em; }
@@ -36,7 +37,7 @@
   </header>
   <section class="block" aria-labelledby="synthetic-heading">
     <h2 id="synthetic-heading">Synthetic recovery</h2>
-    <p>Compare direct measurement, prediction of fitted-model perturbations, and complete generator recovery across 60 cohorts.</p>
+    <p>Compare exact measurement of known systems with perturbation prediction and complete generator recovery in fitted models. The table reports the denominator for each condition.</p>
     <details>
       <summary>Recovery criteria</summary>
       <p>Perturbation prediction passes with sign accuracy ≥ 0.90 and R² ≥ 0.80. Complete recovery also requires the selected dimension and Jacobian rank to be within one of the true dimension, and the output-influence overlap to be ≥ 0.80. The exact-system counts come from the archived aggregate table.</p>
@@ -46,8 +47,8 @@
   </section>
   <section class="block" aria-labelledby="behavior-heading">
     <h2 id="behavior-heading">Human behavioral prediction</h2>
-    <p>Check which of the 24 published 90% intervals fall inside the original equivalence band of ±0.005 nats per event.</p>
-    <button id="run-behavior">Check behavioral equivalence</button>
+    <p>Check the 24 archived 90% intervals against the band of ±0.005 nats per event. The original decision also required an available reference and a Holm-adjusted two one-sided tests (TOST) p-value below 0.05. The page reads those decisions from the archive.</p>
+    <button id="run-behavior">Check equivalence intervals</button>
     <div id="behavior-result" aria-live="polite"></div>
   </section>
   <section class="block" aria-labelledby="demo-heading">
@@ -59,7 +60,7 @@
     <div id="demo-result" aria-live="polite"></div>
   </section>
   <p class="caption">Public-table checks reuse the published cohort summaries, intervals and event count. Model training and participant-level bootstraps require the frozen analysis inputs. The two-state simulation is an illustrative calculation.</p>
-  <p class="caption"><a href="https://github.com/pwa209/Temporal-Jacobians-predict-fitted-model-interventions-without-recovering-known-latent-dynamics/tree/6233df2584e2176fe65794a3b741c8bda2c98605">Source tables and analysis code</a></p>
+  <p class="caption"><a href="https://github.com/M0M0KO/temporal-jacobians-companion/tree/main/data">Source tables</a> · <a href="https://github.com/M0M0KO/temporal-jacobians-companion/blob/main/docs/study/README.md#offline-access">Original analysis access and verification</a></p>
 </main>
 <script type="application/json" id="source-data">__PUBLIC_FROZEN_TABLES__</script>
 <script>
@@ -99,7 +100,8 @@ function recoveryResults() {
       Math.abs(number(r.selected_minimal_dimension) - dimension) <= 1 &&
       Math.abs(number(r.recovered_j_rank) - dimension) <= 1 &&
       number(r.output_influence_overlap) >= .80).length;
-    return {dimension, exact: number(exact.successes), finite, recovered, total: cohorts.length};
+    return {dimension, exact: number(exact.successes), exactTotal: number(exact.total),
+      finite, recovered, fittedTotal: cohorts.length};
   });
 }
 
@@ -107,9 +109,14 @@ function behavioralResults() {
   const ranked = [...source.human].sort((a, b) => number(a.estimate) - number(b.estimate));
   return {
     ranked,
-    equivalent: ranked.filter(r => number(r.ci_low) >= -number(r.equivalence_margin) &&
-      number(r.ci_high) <= number(r.equivalence_margin)).length
+    inside: ranked.filter(inBand).length,
+    archived: ranked.filter(r => r.equivalent === "TRUE").length
   };
+}
+
+function inBand(row) {
+  return number(row.ci_low) >= -number(row.equivalence_margin) &&
+    number(row.ci_high) <= number(row.equivalence_margin);
 }
 
 function twoStateExample(horizon, perturbation) {
@@ -135,17 +142,18 @@ element("run-synthetic").addEventListener("click", () => {
   const results = recoveryResults();
   const totals = key => results.reduce((sum, row) => sum + row[key], 0);
   putResult("synthetic-result",
-    `${totals("exact")}/${totals("total")} exact measurements, ${totals("finite")}/${totals("total")} fitted-model perturbation passes, and ${totals("recovered")}/${totals("total")} complete generator recoveries.`,
+    `${totals("exact")}/${totals("exactTotal")} exact measurements, ${totals("finite")}/${totals("fittedTotal")} fitted-model perturbation passes, and ${totals("recovered")}/${totals("fittedTotal")} complete generator recoveries.`,
     ["True dimension", "Exact measurement", "Perturbation pass", "Complete recovery"],
-    results.map(r => [r.dimension, `${r.exact}/${r.total}`, `${r.finite}/${r.total}`, `${r.recovered}/${r.total}`]));
+    results.map(r => [r.dimension, `${r.exact}/${r.exactTotal}`, `${r.finite}/${r.fittedTotal}`, `${r.recovered}/${r.fittedTotal}`]));
 });
 
 element("run-behavior").addEventListener("click", () => {
-  const {ranked, equivalent} = behavioralResults();
-  putResult("behavior-result", `${equivalent}/${ranked.length} equivalent. ${ranked[0].n_participants} participants and ${source.humanEvents.toLocaleString("en-US")} common scored events.`,
-    ["Architecture", "Excess log loss", "90% interval"],
-    ranked.slice(0, 6).map(r => [r.specification, format(number(r.estimate)),
-      `[${format(number(r.ci_low))}, ${format(number(r.ci_high))}]`]));
+  const {ranked, inside, archived} = behavioralResults();
+  putResult("behavior-result", `${inside}/${ranked.length} intervals inside the band. ${archived}/${ranked.length} equivalent in the archived analysis. ${ranked[0].n_participants} participants and ${source.humanEvents.toLocaleString("en-US")} common scored events. Sorted by increasing excess log loss relative to GRU-64.`,
+    ["Architecture", "Excess log loss", "90% interval", "In band", "Archived equivalent"],
+    ranked.map(r => [r.specification, format(number(r.estimate)),
+      `[${format(number(r.ci_low))}, ${format(number(r.ci_high))}]`, inBand(r) ? "Yes" : "No",
+      r.equivalent === "TRUE" ? "Yes" : "No"]));
 });
 
 element("run-demo").addEventListener("click", () => {
@@ -167,7 +175,10 @@ if (new URLSearchParams(location.search).has("selftest")) {
   for (const button of ["run-synthetic", "run-behavior", "run-demo"]) element(button).click();
   const r = twoStateExample(4, .001);
   const passed = [
-    element("synthetic-result").textContent.includes("3/60 complete"),
+    element("synthetic-result").textContent.includes("60/60 exact measurements") &&
+      element("synthetic-result").textContent.includes("3/60 complete"),
+    element("behavior-result").querySelectorAll("tbody tr").length === 24 &&
+      element("behavior-result").textContent.includes("0/24 intervals inside"),
     element("behavior-result").textContent.includes("0/24 equivalent") &&
       element("behavior-result").textContent.includes("0.02522"),
     element("demo-result").textContent.includes("Simulated output change"),

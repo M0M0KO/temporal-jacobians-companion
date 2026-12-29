@@ -1,0 +1,899 @@
+{
+ ".gitignore": [
+  [
+   5,
+   6,
+   [
+    "panels.svg\n"
+   ]
+  ]
+ ],
+ "DOWNLOADS.md": [
+  [
+   3,
+   16,
+   []
+  ],
+  [
+   21,
+   24,
+   [
+    "| Download or reference | Contents |\n"
+   ]
+  ],
+  [
+   25,
+   25,
+   [
+    "| [v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.0) | Release notes and source archives · 发布说明与源码压缩包 |\n",
+    "| [Source ZIP · v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/archive/refs/tags/v0.1.0.zip) | Offline browser, recovery tables and Python tools · 离线交互页面、恢复检验表和 Python 工具 |\n",
+    "| [Current ZIP](https://github.com/M0M0KO/temporal-jacobians-companion/archive/refs/heads/main.zip) | Current files on the main branch, including the latest guides · 主分支当前文件及最新说明 |\n"
+   ]
+  ],
+  [
+   26,
+   27,
+   [
+    "| [Source tables](source-data/) | 源表 · [source-data](source-data/) |\n"
+   ]
+  ],
+  [
+   29,
+   30,
+   [
+    "Extract the ZIP and open [index.html](index.html) locally. See the [task-fMRI guide](docs/task-fmri.md) for user-supplied imaging data. The [summary](source-data/analysis_summary.json) records the archived comparisons.\n"
+   ]
+  ]
+ ],
+ "README.md": [
+  [
+   3,
+   6,
+   [
+    "[![Release](https://img.shields.io/github/v/release/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/releases)\n",
+    "[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE)\n",
+    "[![Data](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](docs/replay.md#data-reuse)\n"
+   ]
+  ],
+  [
+   13,
+   13,
+   [
+    "\n",
+    "[Training and R figures · source verification and inputs](study/README.md)\n"
+   ]
+  ],
+  [
+   24,
+   25,
+   [
+    "**Reading the results** · Compare recovery from the known system with recovery from a fitted model. The behavioural analysis asks a separate question about agreement across architectures.\n"
+   ]
+  ],
+  [
+   26,
+   29,
+   [
+    "**Source data** · [Recovery](source-data/figure2a_recovery_rates.csv) · [Cohorts](source-data/figure3a_3b_a002_cohort_metrics.csv) · [Equivalence](source-data/figure4b_architecture_equivalence.csv)\n"
+   ]
+  ],
+  [
+   36,
+   37,
+   [
+    "The human evidence comes from behavioural records. The [browser](https://m0m0ko.github.io/temporal-jacobians-companion/) uses the [archived summaries](source-data/analysis_summary.json). The task-fMRI example uses simulated data.\n"
+   ]
+  ],
+  [
+   40,
+   41,
+   [
+    "The statistics step also derives [five A002 tables](study/README.md#a002) from 60 public synthetic cohorts. The component and recovery tables cover the confirmatory study only.\n"
+   ]
+  ],
+  [
+   42,
+   43,
+   [
+    "Run from the repository root. See the [workflow and scope](docs/replay.md).\n"
+   ]
+  ],
+  [
+   46,
+   48,
+   [
+    "python -B run.py reproduce\n",
+    "```\n",
+    "\n",
+    "Recompute fitted recovery (3/60) and check exact-system counts (60/60) and six Wilson intervals. Check 24 archived intervals against ±0.005 without rerunning the bootstrap. The second SVG adds diagnostics for Figure 1C and distributions for S2B–D.\n",
+    "\n",
+    "### Explore the results in a browser\n",
+    "\n",
+    "[Open the companion](https://m0m0ko.github.io/temporal-jacobians-companion/), or download the [source ZIP](DOWNLOADS.md) and open [index.html](index.html) locally.\n",
+    "\n",
+    "| Button | What runs |\n",
+    "| --- | --- |\n",
+    "| Recompute recovery summary | Reads the exact-system counts and independently reapplies the five criteria to fitted cohorts |\n",
+    "| Check equivalence intervals | Compares all 24 archived intervals with the margin and displays the original decisions alongside |\n",
+    "| Run example | Simulates a two-state system, compares predicted and recomputed finite changes and checks invariance under an affine state-coordinate change |\n",
+    "\n",
+    "The 90% interval must lie within ±0.005 nats per event. The original decision additionally required the protocol reference and a Holm-adjusted TOST p-value below 0.05. All 24 fail the interval criterion. The page displays the archived decisions and does not recompute participant bootstraps or adjusted p-values. See the [inference source and access instructions](study/README.md#offline-access).\n",
+    "\n",
+    "### Environment and commands\n",
+    "\n",
+    "Use Python 3.10+ in the root of this checkout or extracted ZIP. [v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.0) preserves the earlier release. Use this revision locally for the new checks.\n",
+    "\n",
+    "```bash\n",
+    "python build_browser.py\n",
+    "python -m pip install \".[fmri,plots]\"\n",
+    "python -m unittest discover -s tests -v\n",
+    "python plot_panels.py panels.svg\n",
+    "temporal-jacobians demo --output demo-output\n"
+   ]
+  ],
+  [
+   52,
+   53,
+   [
+    "The example generates simulated parcel time series, estimates trial betas, computes geometry features from a known two-state system and compares two encoders on three held-out simulated participants. The simulated signal is constructed to covary with the geometry feature to demonstrate the workflow.\n",
+    "\n",
+    "| Output | Contents |\n",
+    "| --- | --- |\n",
+    "| `predictors.csv` | Events, participants and predictors |\n",
+    "| `betas.npz` | Event betas, event IDs and parcel IDs |\n",
+    "| `holdout.txt` | Held-out simulated participants |\n",
+    "| `encoding.json` | Encoder comparisons and participant-level results |\n",
+    "\n",
+    "### Use your task-fMRI data\n",
+    "\n",
+    "**After installation, switch to an approved, access-controlled directory outside the repository before running these commands.** Keep images, participant and event IDs, predictors, held-out participant lists, individual predictions, scores and all run outputs there. Never add them to the public repository or its issues.\n",
+    "\n",
+    "Prepare a preprocessed 4D BOLD NIfTI, a same-grid 3D integer label atlas, BIDS `events.tsv` and the TR in seconds. Estimate event-wise parcel betas, then compare a baseline encoder with an encoder that adds Jacobian features.\n",
+    "\n",
+    "```bash\n",
+    "temporal-jacobians bold --bold sub-01_preproc_bold.nii.gz --atlas atlas_in_bold_grid.nii.gz --events sub-01_events.tsv --tr 1.5 --run-id sub-01_task-flanker_run-1 --output run1.npz\n",
+    "temporal-jacobians compare --betas run1.npz run2.npz run3.npz run4.npz --predictors predictors.tsv --holdout holdout.txt --baseline task_indicator reaction_time --features g00 g01 g11 --alpha 100 --output comparison.json\n",
+    "```\n",
+    "\n",
+    "The second command uses multiple prepared runs and a predictor table. See the [task-fMRI guide](docs/task-fmri.md) for fields, exact event matching, confounds, censoring and the Python interface.\n",
+    "\n",
+    "Events are matched by ID. Models are fit on development participants and scored on distinct held-out participants, with participant-level intervals. Fix regularization, feature definitions and state covariance before opening held-out results. Preprocessing, registration, atlas coverage and QC belong to the data-analysis workflow.\n"
+   ]
+  ],
+  [
+   56,
+   57,
+   [
+    "All links to plots open one independent redraw. Its labels retain the historical source-table identifiers. The panel index maps them to the figure sequence here.\n"
+   ]
+  ],
+  [
+   59,
+   60,
+   [
+    "python study/verify_tables.py\n",
+    "python plot_panels.py panels.svg\n"
+   ]
+  ],
+  [
+   61,
+   63,
+   []
+  ],
+  [
+   68,
+   72,
+   [
+    "| [Figure 1](docs/panels.svg) | Intervention fidelity and recovery | [Panel data](docs/panel-guide.md#figure-1) | [Plot script](plot_panels.py) |\n",
+    "| [Figure 2](docs/panels.svg) | Predictive adequacy | [Panel data](docs/panel-guide.md#figure-2) | [Plot script](plot_panels.py) |\n",
+    "| Figure S1 | Validation sequence | [Panel data](docs/panel-guide.md#figure-s1) | Unavailable |\n",
+    "| [Figure S2](docs/panels.svg) | Known and learned systems | [Panel data](docs/panel-guide.md#figure-s2) | [Plot script](plot_panels.py) |\n"
+   ]
+  ],
+  [
+   73,
+   74,
+   [
+    "### Analysis details\n",
+    "\n",
+    "The [page builder](build_browser.py) uses only the standard library. It checks each condition and dimension, verifies 95% Wilson intervals against the counts, checks replicate identities and compares fitted recovery with the archived summary before replacing the page. Open `index.html?selftest` and inspect `document.documentElement.dataset.selftest` for `pass`.\n",
+    "\n",
+    "[plot_panels.py](plot_panels.py) generates one editable SVG from the same validated tables. Choose a new file name on each run. This independent redraw covers the four panels below, with deterministic horizontal offsets in 3b. The [original R workflow and access instructions](study/README.md#offline-access) contains the original layouts and requires additional frozen inputs for the full figures. The synthetic recovery cohorts were a study benchmark. The two-state and imaging demonstrations illustrate the software separately.\n",
+    "\n",
+    "| Figure or analysis | Comparison | Code and sources |\n",
+    "| --- | --- | --- |\n",
+    "| Figure 2a | Check recovery rates | [index.html](index.html) · [figure2a_recovery_rates.csv](source-data/figure2a_recovery_rates.csv) |\n",
+    "| Figure 3a–b | Compare overlap, finite-effect prediction error and sign accuracy by cohort | [analysis_summary.json](source-data/analysis_summary.json) · [figure3a_3b_a002_cohort_metrics.csv](source-data/figure3a_3b_a002_cohort_metrics.csv) |\n",
+    "| Figure 4b | Check behavioural equivalence across architectures | [index.html](index.html) · [figure4b_architecture_equivalence.csv](source-data/figure4b_architecture_equivalence.csv) |\n"
+   ]
+  ],
+  [
+   79,
+   82,
+   [
+    "| L1 · Redraw | 4 archived panels | Original R layouts require extra inputs |\n",
+    "| L2 · Recalculate | Rates and interval checks | Resampling needs original records |\n",
+    "| L3 · Rerun | Source verification | Authorized workflow and frozen inputs |\n"
+   ]
+  ],
+  [
+   83,
+   84,
+   [
+    "### Evidence and limits\n"
+   ]
+  ],
+  [
+   85,
+   86,
+   [
+    "| Analysis | Included here | Additional inputs |\n",
+    "| --- | --- | --- |\n",
+    "| Checks of archived results | Frozen source tables, decision rules and browser companion | Full fitting and participant resampling use the original analysis inputs |\n",
+    "| Two-state and task-fMRI demonstrations | Generated data and runnable examples | No human imaging required |\n",
+    "| Encoding with new task-fMRI data | Event estimation, Jacobian features and participant-held-out comparison | QC-approved images, atlas, events, predictors and predefined roles |\n",
+    "\n",
+    "[Methods](docs/task-fmri.md) · [Reproduction guide](#getting-started) · [Data sources](#data-availability) · [Downloads](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   89,
+   89,
+   [
+    "[Runner](run.py) · [Input plan](configs/replay.json) · [Software checks](tests/test_public_replay.py)\n",
+    "\n"
+   ]
+  ],
+  [
+   91,
+   102,
+   [
+    "| [index.html](index.html) | Offline single-file browser companion |\n",
+    "| [template.html](template.html) · [build_browser.py](build_browser.py) | Page template and build script |\n",
+    "| [source-data](source-data/) | Recovery, behavioural equivalence and summary results |\n",
+    "| [src/temporal_jacobians](src/temporal_jacobians/) | Jacobians, geometry, event estimation and encoding comparisons |\n",
+    "| [docs/task-fmri.md](docs/task-fmri.md) | Task-fMRI input contract and Python interface |\n"
+   ]
+  ],
+  [
+   105,
+   106,
+   [
+    "Public tables and summary fields come from [the original code and data repository at commit 6233df2](study/README.md#offline-access). Run `python build_browser.py` from the source root to regenerate the browser page from these tables.\n"
+   ]
+  ],
+  [
+   107,
+   108,
+   [
+    "[Historical source v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/archive/refs/tags/v0.1.0.zip) · [All downloads](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   111,
+   112,
+   [
+    "Include the [version or commit](docs/replay.md#version-history) you used alongside the metadata in [CITATION.cff](CITATION.cff).\n"
+   ]
+  ],
+  [
+   113,
+   114,
+   [
+    "For the study, cite the manuscript title at the top of this page. For the software, cite the version you used, such as [v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.0), or give the exact commit.\n"
+   ]
+  ],
+  [
+   117,
+   118,
+   [
+    "[Terms for derived data and third-party materials](docs/replay.md#data-reuse)\n",
+    "\n",
+    "Code and software documentation are available under the [MIT License](LICENSE). Archived results in [source-data](source-data/) and their copies embedded in [index.html](index.html) retain the terms of their original source.\n"
+   ]
+  ],
+  [
+   121,
+   122,
+   [
+    "For questions about reproduction, use the contact details on the [maintainer’s profile](https://github.com/M0M0KO). Include the version, command and output.\n"
+   ]
+  ]
+ ],
+ "README.zh-CN.md": [
+  [
+   3,
+   6,
+   [
+    "[![Release](https://img.shields.io/github/v/release/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/releases)\n",
+    "[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE)\n",
+    "[![Data](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](docs/replay.md#data-reuse)\n"
+   ]
+  ],
+  [
+   13,
+   13,
+   [
+    "\n",
+    "[训练与 R 绘图 · 源码核验及输入](study/README.md)\n"
+   ]
+  ],
+  [
+   24,
+   25,
+   [
+    "**怎样读结果** · 先比较从已知系统和拟合模型中恢复机制的结果。人类行为分析另行检验不同架构给出的预测是否等效。\n"
+   ]
+  ],
+  [
+   26,
+   27,
+   [
+    "**源数据** · [机制恢复](source-data/figure2a_recovery_rates.csv) · [模拟队列](source-data/figure3a_3b_a002_cohort_metrics.csv) · [等效性](source-data/figure4b_architecture_equivalence.csv)\n"
+   ]
+  ],
+  [
+   28,
+   31,
+   [
+    "| 研究问题 | 怎样比较 | 结果及适用范围 |\n"
+   ]
+  ],
+  [
+   36,
+   37,
+   [
+    "人类证据来自行为记录。[交互页面](https://m0m0ko.github.io/temporal-jacobians-companion/)读取[归档汇总结果](source-data/analysis_summary.json)。任务 fMRI 示例使用模拟数据。\n"
+   ]
+  ],
+  [
+   40,
+   41,
+   [
+    "统计命令还会从公开的 60 个合成队列生成[五张 A002 诊断表](study/README.md#a002)。分维度的判据和恢复率只覆盖确认性研究。\n"
+   ]
+  ],
+  [
+   42,
+   43,
+   [
+    "在仓库根目录运行，详见[运行说明与适用范围](docs/replay.md)。\n"
+   ]
+  ],
+  [
+   46,
+   48,
+   [
+    "python -B run.py reproduce\n",
+    "```\n",
+    "\n",
+    "复算拟合系统恢复数 3/60，核对已知系统 60/60 及六个 Wilson 区间。检查 24 个已存区间是否落入 ±0.005，未重新抽样。第二张 SVG 补充图 1C 的诊断与 S2B–D 分布。\n",
+    "\n",
+    "### 在浏览器中查看结果\n",
+    "\n",
+    "[打开交互页面](https://m0m0ko.github.io/temporal-jacobians-companion/)，或下载[源码 ZIP](DOWNLOADS.md) 后在本地浏览器打开 [index.html](index.html)。\n",
+    "\n",
+    "| 按钮 | 内容 |\n",
+    "| --- | --- |\n",
+    "| Recompute recovery summary | 读取已知系统的精确测量计数，对模型拟合队列独立重算五项标准下的恢复结果 |\n",
+    "| Check equivalence intervals | 逐项核验 24 个归档区间与等效界限，并列显示原分析判定 |\n",
+    "| Run example | 模拟二状态系统，比较预测和重新计算的有限变化，并检查仿射状态坐标变换下的不变性 |\n",
+    "\n",
+    "90% 区间须完全落在每事件 ±0.005 纳特内。原判定还要求方案指定的参照可用，且双单侧检验（TOST）经 Holm 校正后的 p 值小于 0.05。24 项均未通过区间检验。网页读取原判定，未重跑参与者重采样或重算校正后的 p 值。见[原推断代码获取与校验方法](study/README.md#offline-access)。\n",
+    "\n",
+    "### 环境与命令\n",
+    "\n",
+    "需要 Python 3.10 或更高版本。在本版检出目录或解压后的根目录运行。[v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.0) 保留原发布版本，新增检查应在本版运行。\n",
+    "\n",
+    "```bash\n",
+    "python build_browser.py\n",
+    "python -m pip install \".[fmri,plots]\"\n",
+    "python -m unittest discover -s tests -v\n",
+    "python plot_panels.py panels.svg\n",
+    "temporal-jacobians demo --output demo-output\n"
+   ]
+  ],
+  [
+   52,
+   53,
+   [
+    "示例生成模拟脑区时间序列，估计逐试次 beta，从已知二状态系统计算几何特征，并在 3 名留出模拟参与者上比较两个编码器。模拟信号被构造为与几何特征相关，用于演示分析流程。\n",
+    "\n",
+    "| 输出 | 内容 |\n",
+    "| --- | --- |\n",
+    "| `predictors.csv` | 事件、参与者与预测变量 |\n",
+    "| `betas.npz` | 事件级 beta、事件 ID 和脑区 ID |\n",
+    "| `holdout.txt` | 留出模拟参与者 |\n",
+    "| `encoding.json` | 编码比较与参与者级结果 |\n",
+    "\n",
+    "### 使用自己的任务 fMRI 数据\n",
+    "\n",
+    "**安装完成后，请先切换到仓库外获准使用的受控目录，再执行下列命令。** 影像、参与者和事件 ID、预测变量、留出名单、逐人预测与评分以及全部运行输出均保留在该目录，勿放进公开仓库或公开问题帖。\n",
+    "\n",
+    "准备已预处理的 4D BOLD NIfTI、同网格的 3D 整数标签图谱、BIDS `events.tsv` 和以秒计的 TR。先估计事件级脑区 beta，再比较基线编码器与增加雅可比特征的编码器。\n",
+    "\n",
+    "```bash\n",
+    "temporal-jacobians bold --bold sub-01_preproc_bold.nii.gz --atlas atlas_in_bold_grid.nii.gz --events sub-01_events.tsv --tr 1.5 --run-id sub-01_task-flanker_run-1 --output run1.npz\n",
+    "temporal-jacobians compare --betas run1.npz run2.npz run3.npz run4.npz --predictors predictors.tsv --holdout holdout.txt --baseline task_indicator reaction_time --features g00 g01 g11 --alpha 100 --output comparison.json\n",
+    "```\n",
+    "\n",
+    "第二条命令使用已准备的多个运行和预测变量表。完整字段、事件匹配、混杂回归量、体积剔除及 Python 接口见[任务 fMRI 使用说明（英文）](docs/task-fmri.md)。\n",
+    "\n",
+    "每位参与者跨次使用相同文本 ID，保留前导零。留出名单每行一人，不得重复、空行、带首尾空白或控制字符。开发组与留出组之间拒绝仅大小写或 Unicode 兼容形式不同的 ID。分析前仍需核对人员与标识的映射。\n",
+    "\n",
+    "模型按事件 ID 精确对齐，在开发参与者上拟合，在独立留出参与者上评分。区间以参与者为统计单位。正则化参数、特征定义和状态协方差在读取留出结果前固定。预处理、空间配准、图谱覆盖和 QC 由数据分析流程负责。\n"
+   ]
+  ],
+  [
+   56,
+   57,
+   [
+    "绘图链接共用一张独立重绘，标签保留历史源表编号。对应关系见面板索引。\n"
+   ]
+  ],
+  [
+   59,
+   60,
+   [
+    "python study/verify_tables.py\n",
+    "python plot_panels.py panels.svg\n"
+   ]
+  ],
+  [
+   61,
+   63,
+   []
+  ],
+  [
+   68,
+   72,
+   [
+    "| [图 1](docs/panels.svg) | 干预保真与恢复 | [面板数据](docs/panel-guide.zh-CN.md#图-1) | [绘图脚本](plot_panels.py) |\n",
+    "| [图 2](docs/panels.svg) | 预测充分性 | [面板数据](docs/panel-guide.zh-CN.md#图-2) | [绘图脚本](plot_panels.py) |\n",
+    "| 图 S1 | 验证顺序 | [面板数据](docs/panel-guide.zh-CN.md#图-s1) | 未提供 |\n",
+    "| [图 S2](docs/panels.svg) | 已知系统和学习系统 | [面板数据](docs/panel-guide.zh-CN.md#图-s2) | [绘图脚本](plot_panels.py) |\n"
+   ]
+  ],
+  [
+   73,
+   74,
+   [
+    "### 分析细节\n",
+    "\n",
+    "[页面构建程序](build_browser.py)仅依赖 Python 标准库。它分别核对各条件、维度、计数和 95% Wilson 区间，逐个检查重复实验编号，并比对模型恢复结果与归档汇总。全部成功后才替换旧页。可打开 `index.html?selftest`，在浏览器控制台查看 `document.documentElement.dataset.selftest` 是否为 `pass`。\n",
+    "\n",
+    "[plot_panels.py](plot_panels.py) 将下列四个面板从同一组通过核验的表独立重绘为一份可编辑 SVG。每次运行请选择新文件名，3b 使用确定性的横向偏移。原排版见[原 R 分析程序的获取说明](study/README.md#offline-access)，完整图件还需要额外冻结输入。合成恢复队列属于研究基准，二状态系统及影像示例仅演示软件。\n",
+    "\n",
+    "| 图表或分析 | 怎样比较 | 代码与依据 |\n",
+    "| --- | --- | --- |\n",
+    "| 图 2a | 核对恢复率 | [index.html](index.html) · [figure2a_recovery_rates.csv](source-data/figure2a_recovery_rates.csv) |\n",
+    "| 图 3a–b | 逐队列比较重叠度、有限扰动预测误差和方向准确率 | [analysis_summary.json](source-data/analysis_summary.json) · [figure3a_3b_a002_cohort_metrics.csv](source-data/figure3a_3b_a002_cohort_metrics.csv) |\n",
+    "| 图 4b | 核对跨架构行为预测的等效性 | [index.html](index.html) · [figure4b_architecture_equivalence.csv](source-data/figure4b_architecture_equivalence.csv) |\n"
+   ]
+  ],
+  [
+   77,
+   78,
+   [
+    "| 复现任务 | 已含材料 | 额外要求 |\n"
+   ]
+  ],
+  [
+   79,
+   82,
+   [
+    "| L1 · 重绘 | 4 个归档面板 | 原 R 图版需补充输入 |\n",
+    "| L2 · 复算 | 比例与区间校验 | 重采样需要原记录 |\n",
+    "| L3 · 重跑 | 源文件校验 | 获准程序和冻结输入 |\n"
+   ]
+  ],
+  [
+   83,
+   84,
+   [
+    "### 依据与限制\n"
+   ]
+  ],
+  [
+   85,
+   86,
+   [
+    "| 分析 | 仓库提供 | 另需输入 |\n",
+    "| --- | --- | --- |\n",
+    "| 归档汇总结果复核 | 冻结源表、判定规则和交互页面 | 完整模型拟合与参与者重采样使用原分析输入 |\n",
+    "| 二状态与任务 fMRI 演示 | 生成数据和可运行示例 | 无需人体影像 |\n",
+    "| 自有任务 fMRI 编码分析 | 事件估计、雅可比特征和参与者留出比较接口 | 经 QC 的影像、图谱、事件、预测变量及预先固定的划分 |\n",
+    "\n",
+    "[研究方法](docs/task-fmri.md) · [复现说明](#快速上手) · [数据来源](#数据获取) · [下载](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   89,
+   89,
+   [
+    "[运行入口](run.py) · [依赖与输入](configs/replay.json) · [软件检查](tests/test_public_replay.py)\n",
+    "\n"
+   ]
+  ],
+  [
+   91,
+   102,
+   [
+    "| [index.html](index.html) | 可离线使用的单文件交互页面 |\n",
+    "| [template.html](template.html) · [build_browser.py](build_browser.py) | 页面模板与构建脚本 |\n",
+    "| [source-data](source-data/) | 恢复、行为等效及汇总结果 |\n",
+    "| [src/temporal_jacobians](src/temporal_jacobians/) | 雅可比、几何特征、事件估计和编码比较 |\n",
+    "| [docs/task-fmri.md](docs/task-fmri.md) | 任务 fMRI 输入契约和 Python 接口 |\n"
+   ]
+  ],
+  [
+   105,
+   106,
+   [
+    "公开表与汇总字段来自[原始代码与数据仓库的固定提交 6233df2](study/README.md#offline-access)。在源码根目录运行 `python build_browser.py` 可从这些表重新生成交互页面。\n"
+   ]
+  ],
+  [
+   107,
+   108,
+   [
+    "[历史源码 v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/archive/refs/tags/v0.1.0.zip) · [全部下载](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   111,
+   112,
+   [
+    "请在 [CITATION.cff](CITATION.cff) 所列信息之外注明实际使用的[版本或提交号](docs/replay.md#version-history)。\n"
+   ]
+  ],
+  [
+   113,
+   114,
+   [
+    "引用研究时，请使用本页开头的英文论文题目。引用软件时，请注明所用版本，如 [v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.0)，或给出具体提交。\n"
+   ]
+  ],
+  [
+   117,
+   118,
+   [
+    "[衍生数据与第三方材料的适用条款](docs/replay.md#data-reuse)\n",
+    "\n",
+    "代码与软件文档采用 [MIT 许可证](LICENSE)。[source-data](source-data/) 中的归档结果及嵌入 [index.html](index.html) 的副本遵循原始来源条款。\n"
+   ]
+  ],
+  [
+   121,
+   122,
+   [
+    "如有复现问题，请通过[维护者主页](https://github.com/M0M0KO)公布的方式联系，并注明所用版本、运行命令和输出。\n"
+   ]
+  ]
+ ],
+ "docs/panel-guide.md": [
+  [
+   4,
+   6,
+   [
+    "All links to plots open one independent redraw. Its labels retain the historical source-table identifiers. The panel index maps them to the figure sequence here.\n"
+   ]
+  ],
+  [
+   8,
+   10,
+   []
+  ],
+  [
+   15,
+   18,
+   [
+    "| 1A | A002 overlap × clipped 1 − R² | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../plot_panels.py#L17) |\n",
+    "| 1B | A002 finite_sign_accuracy by true dimension | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../plot_panels.py#L17) |\n",
+    "| 1C | Exact dimension and rank, overlap ≥ 0.8, complete recovery ±1 | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../scripts/plot_diagnostics.py#L7) |\n"
+   ]
+  ],
+  [
+   21,
+   23,
+   []
+  ],
+  [
+   25,
+   26,
+   [
+    "draw() · archive 4b shows all 24 contrasts. The closest 6 form a subset. Panel A needs loss curves.\n"
+   ]
+  ],
+  [
+   27,
+   28,
+   [
+    "[figure4b_architecture_equivalence.csv](../source-data/figure4b_architecture_equivalence.csv)\n"
+   ]
+  ],
+  [
+   29,
+   30,
+   [
+    "[plot_panels.py](../plot_panels.py)\n"
+   ]
+  ],
+  [
+   33,
+   35,
+   [
+    "| 2A | Held-participant loss curves unavailable | — | — |\n",
+    "| 2B | All 24 intervals vs ±0.005, expanded view of the six closest | [figure4b_architecture_equivalence.csv](../source-data/figure4b_architecture_equivalence.csv) | [draw()](../plot_panels.py#L17) |\n"
+   ]
+  ],
+  [
+   38,
+   40,
+   []
+  ],
+  [
+   42,
+   43,
+   [
+    "Workflow reference only. The original illustration is not included.\n"
+   ]
+  ],
+  [
+   44,
+   45,
+   [
+    "[README.md](../study/README.md)\n"
+   ]
+  ],
+  [
+   48,
+   49,
+   [
+    "| S1 | Workflow only | — | — |\n"
+   ]
+  ],
+  [
+   51,
+   53,
+   []
+  ],
+  [
+   58,
+   64,
+   [
+    "| S2A | Exact and fitted counts by dimension, Wilson 95% | [figure2a_recovery_rates.csv](../source-data/figure2a_recovery_rates.csv) · [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../plot_panels.py#L17) |\n",
+    "| S2B | A002 output_influence_overlap | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../scripts/plot_diagnostics.py#L7) |\n",
+    "| S2C | A002 selected_minimal_dimension × true_dimension | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../scripts/plot_diagnostics.py#L7) |\n",
+    "| S2D | A002 recovered_j_rank × true_dimension | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../scripts/plot_diagnostics.py#L7) |\n"
+   ]
+  ]
+ ],
+ "docs/panel-guide.zh-CN.md": [
+  [
+   4,
+   8,
+   [
+    "绘图链接共用一张独立重绘，标签保留历史源表编号。对应关系见面板索引。\n"
+   ]
+  ],
+  [
+   10,
+   12,
+   []
+  ],
+  [
+   17,
+   22,
+   [
+    "| 1A | 重叠与预测误差 · A002 overlap × clipped 1 − R² | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../plot_panels.py#L17) |\n",
+    "| 1B | 各真实维度符号准确率 · A002 finite_sign_accuracy by true dimension | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../plot_panels.py#L17) |\n",
+    "| 1C | 维度和秩精确匹配、重叠与综合恢复 · Exact dimension and rank, overlap ≥ 0.8, complete recovery ±1 | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../scripts/plot_diagnostics.py#L7) |\n"
+   ]
+  ],
+  [
+   25,
+   27,
+   []
+  ],
+  [
+   29,
+   30,
+   [
+    "draw() · 归档 4b 显示全部 24 项，其中最接近的 6 项为子集。A 需损失曲线。\n"
+   ]
+  ],
+  [
+   31,
+   32,
+   [
+    "[figure4b_architecture_equivalence.csv](../source-data/figure4b_architecture_equivalence.csv)\n"
+   ]
+  ],
+  [
+   33,
+   34,
+   [
+    "[plot_panels.py](../plot_panels.py)\n"
+   ]
+  ],
+  [
+   37,
+   41,
+   [
+    "| 2A | 缺留出损失曲线 · Held-participant loss curves unavailable | — | — |\n",
+    "| 2B | 全部 24 项区间，原图为最近六项 · All 24 intervals vs ±0.005, expanded view of the six closest | [figure4b_architecture_equivalence.csv](../source-data/figure4b_architecture_equivalence.csv) | [draw()](../plot_panels.py#L17) |\n"
+   ]
+  ],
+  [
+   44,
+   46,
+   []
+  ],
+  [
+   48,
+   49,
+   [
+    "仅提供流程说明，未附原示意图。\n"
+   ]
+  ],
+  [
+   50,
+   51,
+   [
+    "[README.md](../study/README.md)\n"
+   ]
+  ],
+  [
+   54,
+   57,
+   [
+    "| S1 | 仅流程说明 · Workflow only | — | — |\n"
+   ]
+  ],
+  [
+   59,
+   61,
+   []
+  ],
+  [
+   66,
+   72,
+   [
+    "| S2A | 按维度核算恢复率 · Exact and fitted counts by dimension, Wilson 95% | [figure2a_recovery_rates.csv](../source-data/figure2a_recovery_rates.csv) · [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../plot_panels.py#L17) |\n",
+    "| S2B | 重叠分布 · A002 output_influence_overlap | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../scripts/plot_diagnostics.py#L7) |\n",
+    "| S2C | 入选维度 · A002 selected_minimal_dimension × true_dimension | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../scripts/plot_diagnostics.py#L7) |\n",
+    "| S2D | 恢复秩 · A002 recovered_j_rank × true_dimension | [figure3a_3b_a002_cohort_metrics.csv](../source-data/figure3a_3b_a002_cohort_metrics.csv) | [draw()](../scripts/plot_diagnostics.py#L7) |\n"
+   ]
+  ]
+ ],
+ "docs/replay.md": [
+  [
+   15,
+   16,
+   [
+    "[run.py](../run.py) prints the output directory. Use `python -B run.py reproduce --out outputs/check` for the combined check and `python -B run.py prepare` to export the [input plan](../configs/replay.json). The [manifest](../MANIFEST.csv) records byte counts and SHA-256 for tracked files except itself. Use the original bytes from the commit ZIP. Verification covers listed files. Each standalone analysis checks its own dependencies.\n"
+   ]
+  ],
+  [
+   17,
+   18,
+   [
+    "在仓库根目录使用独立环境。verify 校验清单，statistics 核查统计，figures 绘图，reproduce 合并执行，prepare 导出依赖清单。输出目录须为新目录。单独复算与绘图不要求说明文件保持原样。\n"
+   ]
+  ],
+  [
+   27,
+   28,
+   [
+    "The [source study](../study/README.md) has separate terms. Its software licence was pending at the recorded revision. Three archived CSV files are included. The other ten tables and original analysis programs require an authorised source copy.\n"
+   ]
+  ],
+  [
+   33,
+   34,
+   [
+    "[Snapshot before the replay update](https://github.com/M0M0KO/temporal-jacobians-companion/tree/29c0eead26a72ace115506e9c8b0dd8d007de94e) · [ZIP](https://github.com/M0M0KO/temporal-jacobians-companion/archive/29c0eead26a72ace115506e9c8b0dd8d007de94e.zip)\n"
+   ]
+  ],
+  [
+   35,
+   36,
+   [
+    "[Original v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/tree/c0f42d69a49c36c44fd4bdf200b505fe2ecc66cd) · [Release](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.0)\n"
+   ]
+  ],
+  [
+   37,
+   38,
+   [
+    "For an earlier study version, use the exact revision cited by the authors. The pre-update snapshot identifies the previous repository state only.\n"
+   ]
+  ],
+  [
+   39,
+   40,
+   [
+    "复核历史研究请优先使用文中指定的版本。上方整理前快照只用于追溯本次更新。\n"
+   ]
+  ]
+ ],
+ "docs/task-fmri.md": [
+  [
+   1,
+   3,
+   []
+  ],
+  [
+   6,
+   7,
+   [
+    "Use the [browser companion](https://m0m0ko.github.io/temporal-jacobians-companion/) to check the archived results. The [Python example](../README.md#environment-and-commands) uses simulated data.\n"
+   ]
+  ]
+ ],
+ "study/README.md": [
+  [
+   2,
+   5,
+   [
+    "The companion's [four-panel redraw](../plot_panels.py) runs on public summaries. The original Python and R programs belong to a separate source release. Obtain an authorized checkout or archive from the source maintainers at the revision in [source.json](source.json). The historical GitHub URL returned 404 during verification. Its software license was pending at that revision. This companion does not relicense it.\n"
+   ]
+  ],
+  [
+   8,
+   9,
+   [
+    "The three [public tables](../source-data/) and [four-panel redraw](../plot_panels.py) work without the upstream repository. Run `python study/verify_tables.py` to compare their SHA-256 digests with the original tables after normalizing Windows line endings.\n"
+   ]
+  ],
+  [
+   12,
+   13,
+   [
+    "From the companion root, run `python study/verify_tables.py /path/to/original` to also check all 13 historical figure tables under `manuscript/source-data`. For inference see `src/tiny_rnn_jlens/inference.py` lines 291–326. For the full layout see `analysis/run_manuscript_analysis.R`. Table checks cannot establish that the training inputs are complete.\n"
+   ]
+  ],
+  [
+   48,
+   49,
+   [
+    "Run `python -B run.py statistics` from the repository root. The [exporter](../scripts/cohort_tables.py) reads the [public synthetic cohort records](../source-data/figure3a_3b_a002_cohort_metrics.csv) and writes the following files in the new output directory under `a002/`. The numbers below refer to the historical analysis, not the article numbering.\n"
+   ]
+  ]
+ ],
+ "index.html": [
+  [
+   62,
+   63,
+   [
+    "  <p class=\"caption\"><a href=\"https://github.com/M0M0KO/temporal-jacobians-companion/tree/main/source-data\">Source tables</a> · <a href=\"https://github.com/M0M0KO/temporal-jacobians-companion/blob/main/study/README.md#offline-access\">Original analysis access and verification</a></p>\n"
+   ]
+  ]
+ ],
+ "template.html": [
+  [
+   62,
+   63,
+   [
+    "  <p class=\"caption\"><a href=\"https://github.com/M0M0KO/temporal-jacobians-companion/tree/main/source-data\">Source tables</a> · <a href=\"https://github.com/M0M0KO/temporal-jacobians-companion/blob/main/study/README.md#offline-access\">Original analysis access and verification</a></p>\n"
+   ]
+  ]
+ ],
+ "CITATION.cff": [
+  [
+   3,
+   5,
+   []
+  ]
+ ],
+ "pyproject.toml": [
+  [
+   6,
+   7,
+   [
+    "version = \"0.1.0\"\n"
+   ]
+  ]
+ ]
+}

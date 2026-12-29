@@ -1,21 +1,43 @@
 """Compare fixed ridge encoders on independent participants."""
 
+import unicodedata
+
 import numpy as np
+
+
+def _participant_ids(values):
+    """Require explicit text IDs so conversion cannot silently change the split."""
+    if isinstance(values, (str, bytes)):
+        raise ValueError("Supply a collection of participant IDs")
+    ids = list(values)
+    if any(not isinstance(v, str) or not v or v != v.strip()
+           or any(unicodedata.category(c) in {"Cc", "Cf"} for c in v) for v in ids):
+        raise ValueError("Participant IDs must be nonempty text without padding or control characters")
+    return ids
 
 
 def compare_encoding(baseline, features, beta, participant, holdout, *, alpha=100, seed=20261118):
     """Return paired participant-level differences in mean parcel correlation."""
     base, extra, y = [np.asarray(x, dtype=float) for x in (baseline, features, beta)]
-    people = np.asarray(participant, dtype=str)
+    people = np.asarray(_participant_ids(participant), dtype=str)
     if (people.ndim != 1 or any(x.ndim != 2 or len(x) != len(people) or not x.shape[1]
                                or not np.isfinite(x).all() for x in (base, extra, y))
             or not np.isfinite(alpha) or alpha <= 0):
         raise ValueError("Arrays must have matching event rows and finite values. Alpha must be positive.")
     unique = np.unique(people)
-    requested = set(holdout)
+    held_ids = _participant_ids(holdout)
+    requested = set(held_ids)
+    if len(requested) != len(held_ids):
+        raise ValueError("Duplicate participant in holdout")
     if not requested <= set(unique) or len(requested) < 2 or len(unique) - len(requested) < 2:
         raise ValueError("Require at least two development and two specified held-out participants")
     test = np.isin(people, list(requested))
+    # Do not silently merge IDs or assign spelling variants to opposite groups.
+    def identity(key):
+        return unicodedata.normalize("NFKC", key).casefold()
+
+    if {identity(k) for k in requested} & {identity(k) for k in set(unique) - requested}:
+        raise ValueError("Ambiguous participant IDs across development and holdout")
     hold = people[test]
     actual = y[test]
 

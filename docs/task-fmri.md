@@ -1,7 +1,14 @@
 # Task-fMRI input and Python interface
 
-[README](../README.md) · [中文概览](../README.zh-CN.md)
+[Original commands run in the prepared directory · 原工程命令在还原目录执行](layout.md)
 
+[English](../README.md) · [中文](../README.zh-CN.md) · **Methods** · [Figures and analyses](../README.md#figures-and-analyses) · [Reproduction guide](../README.md#getting-started) · [Data sources](../README.md#data-availability) · [Downloads](../DOWNLOADS.md)
+
+Use the [browser companion](https://m0m0ko.github.io/temporal-jacobians-companion/) to check the archived results. The [Python example](native-commands.md#environment-and-commands) uses simulated data.
+
+## Imaging inputs
+
+**Install the package, then work in an approved, access-controlled directory outside the checkout.** Run both commands there. The filenames below are relative to that directory. Keep imaging inputs, participant and event IDs, predictors, holdout lists, predictions, scores, logs and all other run outputs out of the public repository and issue tracker. The NPZ and JSON files can contain individual identifiers. The ignore rules cover only the example names.
 
 The input is a **preprocessed 4D BOLD NIfTI**, a **same-grid 3D integer label atlas**, a run-level BIDS `events.tsv` and the TR in seconds. Supply a run ID that is unique across participants, sessions and runs. Use the same atlas across runs. Motion or physiological regressors can be passed as a finite, whitespace-separated numeric matrix with one row per acquired volume. A 0/1 keep mask can censor motion-contaminated volumes.
 
@@ -17,7 +24,9 @@ The predictor table contains one row per event, with `event_id`, `participant_id
 temporal-jacobians compare --betas run1.npz run2.npz run3.npz run4.npz --predictors predictors.tsv --holdout holdout.txt --baseline task_indicator reaction_time --features g00 g01 g11 --alpha 100 --output comparison.json
 ```
 
-The holdout file lists one participant ID per line. The command matches exact event IDs, fits both ridge models on development participants and reports paired changes in mean parcel correlation on the holdout, with participant-bootstrap intervals. Fix alpha and feature definitions before opening the holdout. Estimate any model and covariance used to produce predictor columns on development data too.
+The holdout file lists one unique participant ID per line. Use literal text identifiers everywhere, including the Python interface. Leading zeroes are significant. Blank lines, padded IDs, control characters, and case or Unicode compatibility variants spanning the two groups are rejected. Keep one ID per person across runs and check the mapping before analysis. The software cannot identify a person recorded under unrelated aliases.
+
+The command matches exact event IDs, fits both ridge models on development participants and reports paired changes in mean parcel correlation on the holdout, with participant-bootstrap intervals. Fix alpha and feature definitions before opening the holdout. Estimate any model and covariance used to produce predictor columns on development data too.
 
 ### Call from Python
 

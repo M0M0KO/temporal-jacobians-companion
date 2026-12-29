@@ -1,0 +1,26 @@
+{
+  "prepare": [],
+  "statistics": [
+    "build_browser.py",
+    "scripts/recovery.py",
+    "source-data/analysis_summary.json",
+    "source-data/figure2a_recovery_rates.csv",
+    "source-data/figure3a_3b_a002_cohort_metrics.csv",
+    "source-data/figure4b_architecture_equivalence.csv",
+    "study/tables.json",
+    "study/verify_tables.py",
+    "scripts/cohort_tables.py"
+  ],
+  "figures": [
+    "build_browser.py",
+    "plot_panels.py",
+    "scripts/plot_diagnostics.py",
+    "scripts/recovery.py",
+    "source-data/analysis_summary.json",
+    "source-data/figure2a_recovery_rates.csv",
+    "source-data/figure3a_3b_a002_cohort_metrics.csv",
+    "source-data/figure4b_architecture_equivalence.csv",
+    "study/tables.json",
+    "study/verify_tables.py"
+  ]
+}

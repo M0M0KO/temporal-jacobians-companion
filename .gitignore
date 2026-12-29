@@ -1,2 +1,18 @@
 release/
 __pycache__/
+*.egg-info/
+build/
+demo-output/
+/panels.svg
+
+# Example filenames only. Keep real inputs and outputs outside this repository.
+sub-01_preproc_bold.nii.gz
+atlas_in_bold_grid.nii.gz
+sub-01_events.tsv
+run[1-4].npz
+predictors.tsv
+holdout.txt
+comparison.json
+predictors.csv
+betas.npz
+encoding.json

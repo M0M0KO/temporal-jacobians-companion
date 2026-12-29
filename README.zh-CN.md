@@ -1,96 +1,122 @@
 # Temporal Jacobians｜时间雅可比
 
-[English](README.md) · [在线交互页面](https://m0m0ko.github.io/temporal-jacobians-companion/) · [归档结果](source-data/analysis_summary.json) · [任务 fMRI 使用说明](docs/task-fmri.md)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat)](#快速上手)
+[![Release](https://img.shields.io/badge/release-v0.1.1-286090?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.1)
+[![Code license](https://img.shields.io/badge/code-MIT-22863a?style=flat)](LICENSE)
+[![Data license](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](data/LICENSE.md)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/forks)
 
-论文 *From prediction to mechanism in psychoradiology: validation of recurrent neural networks using temporal Jacobians* 的配套代码与交互页面。
+[English](README.md) · [主要发现](#主要发现) · [快速上手](#快速上手) · [图表与分析](#图表与分析) · [复现范围](#复现范围) · [数据获取](#数据获取)
 
-## 研究问题
+**论文** · *From prediction to mechanism in psychoradiology: validation of recurrent neural networks using temporal Jacobians*
 
-循环模型能够预测行为，也能预测对自身状态施加扰动后的输出变化，这是否说明它恢复了产生数据的真实动力学？
+## 研究概述
 
-我们分别检验行为预测、模型内干预预测和生成机制恢复。仓库提供时间雅可比计算、公开结果的交互复核，以及事件对齐任务 fMRI 编码分析工具。
+循环模型能预测扰动后的响应，是否就意味着它还原了产生观测数据的机制？
+
+我们把拟合后的模型与生成数据的系统逐一比较。模型通过了扰动响应检验，但在 **60 个模拟队列中，只有 3 个**满足全部机制恢复标准。
+
+研究分别检验行为预测、拟合模型内部的干预响应和生成机制恢复。交互页面可用于复核结果，Python 工具可计算时间雅可比矩阵并拟合与事件对齐的任务 fMRI 编码模型。
 
 ## 主要发现
 
-| 检验 | 结果 |
-| --- | --- |
-| 已知生成系统的测量恢复 | 精确测量条件下，**60/60** 个模拟队列通过恢复检验。 |
-| 拟合模型的响应预测与机制恢复 | 有限扰动 R² 和方向检验均通过，训练模型的完整生成机制恢复为 **3/60**。 |
-| 人体行为预测的等效性 | 在 **109 名参与者、73,219 个共同事件**上，**0/24** 组架构集成比较达到原等效标准。 |
+**怎样读图 1** · 先比较从已知系统和拟合模型中恢复机制的结果。人类行为分析另行检验不同架构给出的预测是否等效。
 
-这些结果区分了预测模型响应与恢复生成机制。人体证据来自行为分析；任务 fMRI 工具提供模拟示例与真实数据接口。结果来源见[汇总](source-data/analysis_summary.json)和[等效比较表](source-data/figure4b_architecture_equivalence.csv)。
+![怎样读图 1](figures/manuscript/Figure_1.png)
+
+**源数据** · [机制恢复](data/panels/figure2a_recovery_rates.csv) · [模拟队列](data/panels/figure3a_3b_a002_cohort_metrics.csv) · [等效性](data/panels/figure4b_architecture_equivalence.csv)
+
+| 研究问题 | 比较方法 | 主要发现与适用范围 |
+| --- | --- | --- |
+| 能从已知系统中恢复机制吗？ | 直接测量生成系统，并应用原恢复判据。 | 精确测量条件下，**60/60** 个模拟队列通过恢复检验。 |
+| 预测扰动响应能说明什么？ | 分别检验拟合模型预测扰动响应和完整恢复生成机制的能力。 | 有限扰动 R² 和方向检验均通过，训练模型的完整生成机制恢复为 **3/60**。 |
+| 对人类行为的预测是否等效？ | 在各模型共有的事件上，比较不同架构的集成预测。 | 在 **109 名参与者、73,219 个共同事件**上，**0/24** 组架构集成比较达到原等效标准。 |
+
+[研究详情与补充结果](docs/analysis-guide.zh-CN.md)
 
 ## 快速上手
 
-### 在浏览器中查看结果
+### 环境与命令
 
-[打开交互页面](https://m0m0ko.github.io/temporal-jacobians-companion/)，或下载源码 ZIP 后在本地浏览器打开 `index.html`。
-
-| 按钮 | 内容 |
-| --- | --- |
-| Recompute recovery summary | 对冻结公开表重新应用五项恢复标准，汇总精确测量、扰动检验和完整机制恢复 |
-| Check behavioral equivalence | 使用归档的参与者 bootstrap 区间，重新应用原等效规则 |
-| Run example | 模拟二状态系统，比较预测和重新计算的有限变化，并检查仿射状态坐标变换下的不变性 |
-
-前两个按钮复核公开表与判定规则。完整模型拟合和参与者级重采样使用原分析流程及冻结输入。
-
-### 运行 Python 示例
-
-需要 Python 3.10 或更高版本。以下安装命令固定到发布版本 `v0.1.0`：
+在仓库根目录使用独立的 Python 环境安装依赖，校验文件并复算公开统计结果。
 
 ```bash
-python -m pip install "temporal-jacobians[fmri] @ git+https://github.com/M0M0KO/temporal-jacobians-companion.git@v0.1.0"
-temporal-jacobians demo --output demo-output
+python -m pip install -r configs/requirements-replay.txt
+python -B run.py verify
+python -B run.py statistics
 ```
 
-示例生成模拟脑区时间序列，估计逐试次 beta，从已知二状态系统计算几何特征，并在 3 名留出模拟参与者上比较两个编码器。模拟信号被构造为与几何特征相关，用于演示分析流程。
+### 预期输出
 
-| 输出 | 内容 |
-| --- | --- |
-| `predictors.csv` | 事件、参与者与预测变量 |
-| `betas.npz` | 事件级 beta、事件 ID 和脑区 ID |
-| `holdout.txt` | 留出模拟参与者 |
-| `encoding.json` | 编码比较与参与者级结果 |
+复算拟合恢复率和 6 个 Wilson 区间，核对 24 个已报告的等效性区间。统计和绘图命令会显示输出目录。
 
-## 使用自己的任务 fMRI 数据
+### 重绘论文图表
 
-准备已预处理的 4D BOLD NIfTI、同网格的 3D 整数标签图谱、BIDS `events.tsv` 和以秒计的 TR。先估计事件级脑区 beta，再比较基线编码器与增加雅可比特征的编码器：
+主图 1、2 和补图 S1、S2 链接原图。面板指南区分独立重绘与上游分析。
 
 ```bash
-temporal-jacobians bold --bold sub-01_preproc_bold.nii.gz --atlas atlas_in_bold_grid.nii.gz --events sub-01_events.tsv --tr 1.5 --run-id sub-01_task-flanker_run-1 --output run1.npz
-temporal-jacobians compare --betas run1.npz run2.npz run3.npz run4.npz --predictors predictors.tsv --holdout holdout.txt --baseline task_indicator reaction_time --features g00 g01 g11 --alpha 100 --output comparison.json
+python -B run.py figures
 ```
 
-第二条命令使用已准备的多个运行和预测变量表。完整字段、事件匹配、混杂回归量、体积剔除及 Python 接口见[任务 fMRI 使用说明（英文）](docs/task-fmri.md)。
+运行 `python -B run.py reproduce` 可依次完成以上三步。原始工作流程见[命令指南](docs/native-commands.zh-CN.md)。
 
-模型按事件 ID 精确对齐，在开发参与者上拟合，在独立留出参与者上评分；区间以参与者为统计单位。正则化参数、特征定义和状态协方差在读取留出结果前固定。预处理、空间配准、图谱覆盖和 QC 由数据分析流程负责。
+## 图表与分析
+
+| 图号 | 分析 | 源数据 | 代码 |
+| --- | --- | --- | --- |
+| [图 1](figures/manuscript/Figure_1.png) | 干预保真与恢复 | [面板数据](docs/panel-guide.zh-CN.md#figure-1) | [绘图脚本](src/visualization/select_panels.py) |
+| [图 2](figures/manuscript/Figure_2.png) | 预测充分性 | [面板数据](docs/panel-guide.zh-CN.md#figure-2) | [绘图脚本](src/visualization/select_panels.py) · [2A](scripts/plot_capacity.py) |
+| [图 S1](figures/manuscript/Figure_S1.png) | 验证顺序 | [面板数据](docs/panel-guide.zh-CN.md#figure-s1) | [绘图脚本](src/visualization/overview.py) |
+| [图 S2](figures/manuscript/Figure_S2.png) | 已知系统和学习系统 | [面板数据](docs/panel-guide.zh-CN.md#figure-s2) | [绘图脚本](src/visualization/select_panels.py) |
+
+[代码来源和离线核验](docs/origins.md) · 运行 python -B scripts/plot_capacity.py --out relative.png 绘制图 2A 的相对损失。
 
 ## 复现范围
 
-| 内容 | 仓库提供 | 其他所需输入 |
+| 复现任务 | 已提供材料 | 额外条件 |
 | --- | --- | --- |
-| 已发表汇总结果复核 | 冻结源表、判定规则和交互页面 | 完整模型拟合与参与者重采样使用原分析输入 |
-| 二状态与任务 fMRI 演示 | 生成数据和可运行示例 | 无需人体影像 |
-| 自有任务 fMRI 编码分析 | 事件估计、雅可比特征和参与者留出比较接口 | 经 QC 的影像、图谱、事件、预测变量及预先固定的划分 |
+| L1 · 重绘图表 | [面板表](data/panels) · [绘图代码](src/visualization) | 原 R 图版需补充输入 |
+| L2 · 核对统计 | [比例与区间校验](docs/analysis-guide.zh-CN.md) | 重采样需要原记录 |
+| L3 · 重跑实验 | [方法与输入要求](docs/study/README.md) | 获准程序和冻结输入 |
+
+[详细方法、结果与局限](docs/analysis-guide.zh-CN.md)
+
+[统计复算与输入要求](docs/replay.md)
 
 ## 仓库结构
 
-| 位置 | 内容 |
+| 路径 | 内容 |
 | --- | --- |
-| [`index.html`](index.html) | 可离线使用的单文件交互页面 |
-| [`template.html`](template.html) · [`build_browser.py`](build_browser.py) | 页面模板与构建脚本 |
-| [`source-data/`](source-data/) | 恢复、行为等效及汇总结果 |
-| [`src/temporal_jacobians/`](src/temporal_jacobians/) | 雅可比、几何特征、事件估计和编码比较 |
-| [`docs/task-fmri.md`](docs/task-fmri.md) | 任务 fMRI 输入契约和 Python 接口 |
+| [run.py](run.py) | 校验、复算、绘图和还原原目录 |
+| [configs](configs) | 配置、环境和路径对照 |
+| [src](src) | 研究方法、统计与绘图实现 |
+| [scripts](scripts) | 辅助工具与原生入口 |
+| [data](data) | 已有公开输入与参考值 |
+| [figures/manuscript](figures/manuscript) | 论文原图 |
+| [figures](figures) | 已提供的图件或独立重绘预览 |
+| [tests](tests) | 目录校验和原始测试 |
+| [docs](docs) | 面板索引、方法与获取条件 |
 
-## 数据
+[路径对照](configs/paths.csv) · [原命令运行说明](docs/layout.md)
 
-公开表与汇总字段来自[原始代码与数据仓库的固定提交 6233df2](https://github.com/pwa209/Temporal-Jacobians-predict-fitted-model-interventions-without-recovering-known-latent-dynamics/tree/6233df2584e2176fe65794a3b741c8bda2c98605)。在源码根目录运行 `python build_browser.py` 可从这些表重新生成交互页面。
+## 数据获取
+
+公开表与汇总字段来自[原始代码与数据仓库的固定提交 6233df2](docs/study/README.md#offline-access)。请按[原工程命令](docs/native-commands.zh-CN.md)重新生成交互页面。
+
+[早期版本 · v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.0) · [最新发布版 · v0.1.1](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.1) · [数据来源与条款](data/LICENSE.md) · [全部下载](DOWNLOADS.md)
 
 ## 引用
 
-引用研究时，请使用本页开头的论文题目。引用代码或交互页面时，请注明[仓库地址](https://github.com/M0M0KO/temporal-jacobians-companion)及所用提交或发布版本。
+引用软件时，请按 [CITATION.cff](CITATION.cff) 注明作者（Jiatao Yan）和版本 [v0.1.1](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.1)。如使用其他版本，请注明实际使用的[标签或提交号](docs/replay.md#version-history)。
+
+首次发布 · 2026-11-26 UTC
 
 ## 许可
 
-代码与软件文档采用 [MIT 许可证](LICENSE)。`source-data/` 中的归档结果及嵌入 `index.html` 的副本遵循原始来源条款。
+作者代码采用 [MIT 许可证](LICENSE)。数据和图表详见[使用条款](data/LICENSE.md)。第三方材料保留原许可。
+
+## 联系与反馈
+
+如有复现问题，请在 [Issue](https://github.com/M0M0KO/temporal-jacobians-companion/issues) 中注明软件版本、运行命令、相关图号或分析及实际输出。请勿附上个人数据或受限材料。

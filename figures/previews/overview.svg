@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="205" viewBox="0 0 980 205">
+<rect width="980" height="205" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#143348">
+<text x="22" y="35" font-size="22" font-weight="bold">Temporal Jacobians · Figure S1</text>
+<rect x="20" y="58" width="225" height="97" rx="6" fill="#ecf4f5"/>
+<text x="33" y="84" fill="#007a79" font-size="14">01</text>
+<text x="33" y="110" font-size="16" font-weight="bold">Known system</text>
+<text x="33" y="135" font-size="15">Exact Jacobian</text>
+<rect x="257" y="58" width="225" height="97" rx="6" fill="#ecf4f5"/>
+<text x="270" y="84" fill="#007a79" font-size="14">02</text>
+<text x="270" y="110" font-size="16" font-weight="bold">Fitted system</text>
+<text x="270" y="135" font-size="15">Recovery benchmark</text>
+<rect x="494" y="58" width="225" height="97" rx="6" fill="#ecf4f5"/>
+<text x="507" y="84" fill="#007a79" font-size="14">03</text>
+<text x="507" y="110" font-size="16" font-weight="bold">Intervention tests</text>
+<text x="507" y="135" font-size="15">Error and sign agreement</text>
+<rect x="731" y="58" width="225" height="97" rx="6" fill="#ecf4f5"/>
+<text x="744" y="84" fill="#007a79" font-size="14">04</text>
+<text x="744" y="110" font-size="16" font-weight="bold">Human task</text>
+<text x="744" y="135" font-size="15">Predictive adequacy</text>
+<text x="22" y="185" font-size="14">Independent guide to the study design. See the panel index for available inputs.</text></g></svg>

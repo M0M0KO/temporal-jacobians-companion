@@ -15,12 +15,19 @@ from .fmri import event_betas, event_design, nifti_event_betas
 def table(path):
     path = Path(path)
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        return list(csv.DictReader(stream, delimiter="\t" if path.suffix == ".tsv" else ","))
+        reader = csv.DictReader(stream, delimiter="\t" if path.suffix.lower() == ".tsv" else ",")
+        headers = reader.fieldnames or []
+        if not headers or len(set(headers)) != len(headers):
+            raise ValueError("Missing or duplicate table headers")
+        rows = list(reader)
+        if any(None in row or None in row.values() for row in rows):
+            raise ValueError("Rows must match the declared table columns")
+        return rows
 
 
 def keys(rows):
     values = [r["event_id"] for r in rows]
-    if not all(values) or len(values) != len(set(values)):
+    if any(not v or v != v.strip() for v in values) or len(values) != len(set(values)):
         raise ValueError("event_id values must be nonempty and unique")
     return values
 
@@ -49,6 +56,8 @@ def run_bold(args):
 
 def run_compare(args):
     rows = table(args.predictors)
+    if not rows:
+        raise ValueError("Predictor table is empty")
     ids = keys(rows)
     joined, parcels = {}, None
     for path in args.betas:
@@ -71,7 +80,8 @@ def run_compare(args):
         missing = len(set(ids)-set(joined))
         extra = len(set(joined)-set(ids))
         raise ValueError(f"Event sets differ ({missing} without beta, {extra} without predictors)")
-    heldout = [line.strip() for line in args.holdout.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    with args.holdout.open(encoding="utf-8-sig") as stream:
+        heldout = [line.removesuffix("\n") for line in stream]
     base, enhanced = [
         np.array([[float(r[k]) for k in columns] for r in rows])
         for columns in (args.baseline, args.features)

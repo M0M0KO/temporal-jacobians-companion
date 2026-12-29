@@ -1,0 +1,18 @@
+{
+  "revision": "6233df2584e2176fe65794a3b741c8bda2c98605",
+  "files": {
+    "analysis/run_manuscript_analysis.R": "39e15b9e994080d0612f96e68ebd99d16139b6349ade99be21d4be792a3faaff",
+    "src/tiny_rnn_jlens/__init__.py": "e9af87d48b2f4966cb54a5ed5b70c0b98252a49b77b69d5ddcb88112ac4c566f",
+    "src/tiny_rnn_jlens/cli.py": "e8888b18042e05a0ab6266b3bd19d2e123fb49db288803520866856998aaec01",
+    "src/tiny_rnn_jlens/config.py": "f53fdd47b48def08d39725de8bdbf2f4597d6626361050ed336bb88423922058",
+    "src/tiny_rnn_jlens/data.py": "a6ebe09a3b44f6d43938d6cec7517f5f61198e5085852d5dad1dc2be0c48ddb4",
+    "src/tiny_rnn_jlens/inference.py": "ce18e9ff99b528d099849d407c1ace79a0c47046390328dbfe6e48092138aec1",
+    "src/tiny_rnn_jlens/io.py": "fecfeb9371d55b4555881e72a77bee5044abf519bf020894b57863e3d879e005",
+    "src/tiny_rnn_jlens/jlens.py": "ddc959df58e33c3c297d5463efbb9ff192b2cbb57deb635d08627e6c309997c2",
+    "src/tiny_rnn_jlens/models.py": "8a3fd7641509be60a12c3e366a14289b83e40f4018f3b802629efaca326fb88f",
+    "src/tiny_rnn_jlens/neural.py": "1ece3b1f4ec05025d5d917732923dac717dadeb93079348c66f3b3efb5d76d7e",
+    "src/tiny_rnn_jlens/pipeline.py": "5d78992459e5e7fb21f61348fb754488f0c0acb1858aa8ca121ef4ee978edf3a",
+    "src/tiny_rnn_jlens/reporting.py": "a1e0043acb9f5553488d220bafec3c71fc3c6f85d059a4d5fa722266ce433b6f",
+    "src/tiny_rnn_jlens/train.py": "b6572825b5f4ba37b961f326b944e489872cfafc87468f8f9d3c2d691a27f55d"
+  }
+}

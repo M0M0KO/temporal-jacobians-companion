@@ -1,96 +1,122 @@
 # Temporal Jacobians
 
-[中文](README.zh-CN.md) · [Browser companion](https://m0m0ko.github.io/temporal-jacobians-companion/) · [Archived results](source-data/analysis_summary.json) · [Task-fMRI guide](docs/task-fmri.md)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat)](#getting-started)
+[![Release](https://img.shields.io/badge/release-v0.1.1-286090?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.1)
+[![Code license](https://img.shields.io/badge/code-MIT-22863a?style=flat)](LICENSE)
+[![Data license](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](data/LICENSE.md)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/temporal-jacobians-companion?style=flat)](https://github.com/M0M0KO/temporal-jacobians-companion/forks)
 
-Code and browser companion for *From prediction to mechanism in psychoradiology: validation of recurrent neural networks using temporal Jacobians*.
+[中文](README.zh-CN.md) · [Main findings](#main-findings) · [Getting started](#getting-started) · [Figures and analyses](#figures-and-analyses) · [Reproduction scope](#reproduction-scope) · [Data availability](#data-availability)
 
-## Research question
+**Manuscript** · *From prediction to mechanism in psychoradiology: validation of recurrent neural networks using temporal Jacobians*
 
-If a recurrent model predicts behavior and the output changes caused by perturbing its own state, has it recovered the dynamics that generated the data?
+## Overview
 
-We test behavioral prediction, model-intervention prediction and generator recovery separately. This repository provides temporal Jacobian calculations, interactive checks of public results and tools for event-aligned task-fMRI encoding.
+If a recurrent model predicts the response to a perturbation, has it recovered the mechanism that generated the observations?
+
+We compared fitted models with the systems that generated their training data. The models passed the tests of perturbation responses, yet they met every recovery criterion in only **3 of 60 simulated cohorts**.
+
+We evaluated behavioural prediction, responses to interventions in the fitted model and recovery of the generating system separately. The interactive page lets readers check the results. The Python tools compute temporal Jacobians and fit event-aligned task-fMRI encoding models.
 
 ## Main findings
 
-| Test | Result |
-| --- | --- |
-| Measurement of the known generator | Exact measurements passed the recovery criteria in **60/60** synthetic cohorts. |
-| Fitted-model responses and generator recovery | Finite-perturbation R² and sign checks passed, while trained models achieved complete generator recovery in **3/60** cohorts. |
-| Equivalence in human behavioral prediction | Across **109 participants and 73,219 common events**, **0/24** architecture-ensemble comparisons met the original equivalence criterion. |
+**Reading Figure 1** · Compare recovery from the known system with recovery from a fitted model. The behavioural analysis asks a separate question about agreement across architectures.
 
-These results distinguish prediction of model responses from recovery of the generator. Human evidence comes from behavior; the task-fMRI tools provide a simulated example and an interface for new data. See the [summary](source-data/analysis_summary.json) and [equivalence table](source-data/figure4b_architecture_equivalence.csv).
+![Reading Figure 1](figures/manuscript/Figure_1.png)
 
-## Quick start
+**Source data** · [Recovery](data/panels/figure2a_recovery_rates.csv) · [Cohorts](data/panels/figure3a_3b_a002_cohort_metrics.csv) · [Equivalence](data/panels/figure4b_architecture_equivalence.csv)
 
-### Explore the results in a browser
-
-[Open the companion](https://m0m0ko.github.io/temporal-jacobians-companion/), or download the source ZIP and open `index.html` locally.
-
-| Button | What runs |
-| --- | --- |
-| Recompute recovery summary | Reapplies all five recovery criteria to frozen public tables and summarizes exact measurements, perturbation checks and complete recovery |
-| Check behavioral equivalence | Reapplies the original equivalence rule to archived participant-bootstrap intervals |
-| Run example | Simulates a two-state system, compares predicted and recomputed finite changes and checks invariance under an affine state-coordinate change |
-
-The first two buttons check public tables and decision rules. Full model fitting and participant-level resampling use the original analysis pipeline and frozen inputs.
-
-### Run the Python example
-
-Use Python 3.10 or later. This command pins release `v0.1.0`:
-
-```bash
-python -m pip install "temporal-jacobians[fmri] @ git+https://github.com/M0M0KO/temporal-jacobians-companion.git@v0.1.0"
-temporal-jacobians demo --output demo-output
-```
-
-The example generates simulated parcel time series, estimates trial betas, computes geometry features from a known two-state system and compares two encoders on three held-out simulated participants. The simulated signal is constructed to covary with the geometry feature to demonstrate the workflow.
-
-| Output | Contents |
-| --- | --- |
-| `predictors.csv` | Events, participants and predictors |
-| `betas.npz` | Event betas, event IDs and parcel IDs |
-| `holdout.txt` | Held-out simulated participants |
-| `encoding.json` | Encoder comparisons and participant-level results |
-
-## Use your task-fMRI data
-
-Prepare a preprocessed 4D BOLD NIfTI, a same-grid 3D integer label atlas, BIDS `events.tsv` and the TR in seconds. Estimate event-wise parcel betas, then compare a baseline encoder with an encoder that adds Jacobian features:
-
-```bash
-temporal-jacobians bold --bold sub-01_preproc_bold.nii.gz --atlas atlas_in_bold_grid.nii.gz --events sub-01_events.tsv --tr 1.5 --run-id sub-01_task-flanker_run-1 --output run1.npz
-temporal-jacobians compare --betas run1.npz run2.npz run3.npz run4.npz --predictors predictors.tsv --holdout holdout.txt --baseline task_indicator reaction_time --features g00 g01 g11 --alpha 100 --output comparison.json
-```
-
-The second command uses multiple prepared runs and a predictor table. See the [task-fMRI guide](docs/task-fmri.md) for fields, exact event matching, confounds, censoring and the Python interface.
-
-Events are matched by ID. Models are fit on development participants and scored on distinct held-out participants, with participant-level intervals. Fix regularization, feature definitions and state covariance before opening held-out results. Preprocessing, registration, atlas coverage and QC belong to the data-analysis workflow.
-
-## Reproduction coverage
-
-| Component | Included here | Additional inputs |
+| Question | Comparison | Findings and scope |
 | --- | --- | --- |
-| Checks of published aggregate results | Frozen source tables, decision rules and browser companion | Full fitting and participant resampling use the original analysis inputs |
-| Two-state and task-fMRI demonstrations | Generated data and runnable examples | No human imaging required |
-| Encoding with new task-fMRI data | Event estimation, Jacobian features and participant-held-out comparison | QC-approved images, atlas, events, predictors and predefined roles |
+| Can we recover the known system? | We applied the recovery criteria to exact measurements of the generator. | Exact measurements passed the recovery criteria in **60/60** synthetic cohorts. |
+| What does perturbation prediction establish? | We assessed response prediction and complete recovery separately in fitted models. | Finite-perturbation R² and sign checks passed, while trained models achieved complete generator recovery in **3/60** cohorts. |
+| Were behavioural predictions equivalent? | We compared architecture ensembles on events common to all models. | Across **109 participants and 73,219 common events**, **0/24** architecture-ensemble comparisons met the original equivalence criterion. |
+
+[Study details and supplementary results](docs/analysis-guide.md)
+
+## Getting started
+
+### Environment and commands
+
+From the repository root, install the dependencies in a clean Python environment. Check the files and recalculate the public statistics.
+
+```bash
+python -m pip install -r configs/requirements-replay.txt
+python -B run.py verify
+python -B run.py statistics
+```
+
+### Expected output
+
+Recalculate fitted recovery and six Wilson intervals. The 24 equivalence intervals are checked as reported. The statistics and figure commands print their output directories.
+
+### Redraw the manuscript figures
+
+Figures 1, 2, S1 and S2 link to original artwork. The panel guide distinguishes independent redraws from upstream analyses.
+
+```bash
+python -B run.py figures
+```
+
+To run all three steps together, use `python -B run.py reproduce`. See the [command guide](docs/native-commands.md) for the original workflows.
+
+## Figures and analyses
+
+| Figure | Analysis | Source data | Code |
+| --- | --- | --- | --- |
+| [Figure 1](figures/manuscript/Figure_1.png) | Intervention fidelity and recovery | [Panel data](docs/panel-guide.md#figure-1) | [Plot script](src/visualization/select_panels.py) |
+| [Figure 2](figures/manuscript/Figure_2.png) | Predictive adequacy | [Panel data](docs/panel-guide.md#figure-2) | [Plot script](src/visualization/select_panels.py) · [2A](scripts/plot_capacity.py) |
+| [Figure S1](figures/manuscript/Figure_S1.png) | Validation sequence | [Panel data](docs/panel-guide.md#figure-s1) | [Plot script](src/visualization/overview.py) |
+| [Figure S2](figures/manuscript/Figure_S2.png) | Known and learned systems | [Panel data](docs/panel-guide.md#figure-s2) | [Plot script](src/visualization/select_panels.py) |
+
+[Code origins and offline checks](docs/origins.md) · Run python -B scripts/plot_capacity.py --out relative.png for the reference-relative version of Figure 2A.
+
+## Reproduction scope
+
+| Reproduction task | Included materials | Additional requirements |
+| --- | --- | --- |
+| L1 · Redraw figures | [Panel tables](data/panels) · [Plotting code](src/visualization) | Original R layouts require extra inputs |
+| L2 · Check statistics | [Rates and interval checks](docs/analysis-guide.md) | Resampling needs original records |
+| L3 · Rerun experiments | [Methods and input requirements](docs/study/README.md) | Authorized workflow and frozen inputs |
+
+[Detailed methods, results and limitations](docs/analysis-guide.md)
+
+[Statistical replay and input requirements](docs/replay.md)
 
 ## Repository structure
 
-| Location | Contents |
+| Path | Contents |
 | --- | --- |
-| [`index.html`](index.html) | Offline single-file browser companion |
-| [`template.html`](template.html) · [`build_browser.py`](build_browser.py) | Page template and build script |
-| [`source-data/`](source-data/) | Recovery, behavioral equivalence and summary results |
-| [`src/temporal_jacobians/`](src/temporal_jacobians/) | Jacobians, geometry, event estimation and encoding comparisons |
-| [`docs/task-fmri.md`](docs/task-fmri.md) | Task-fMRI input contract and Python interface |
+| [run.py](run.py) | Check, compute, draw or restore the original layout |
+| [configs](configs) | Settings, environment and path map |
+| [src](src) | Methods, statistics and plotting code |
+| [scripts](scripts) | Workflow tools and original entry points |
+| [data](data) | Released inputs and reference values |
+| [figures/manuscript](figures/manuscript) | Manuscript artwork |
+| [figures](figures) | Available figures or independent previews |
+| [tests](tests) | Layout checks and original test suite |
+| [docs](docs) | Panel guide, methods and access conditions |
 
-## Data
+[Path map](configs/paths.csv) · [Running original commands](docs/layout.md)
 
-Public tables and summary fields come from [the original code and data repository at commit 6233df2](https://github.com/pwa209/Temporal-Jacobians-predict-fitted-model-interventions-without-recovering-known-latent-dynamics/tree/6233df2584e2176fe65794a3b741c8bda2c98605). Run `python build_browser.py` from the source root to regenerate the browser page from these tables.
+## Data availability
+
+Public tables and summary fields come from [the original code and data repository at commit 6233df2](docs/study/README.md#offline-access). To regenerate the page, follow the [native browser commands](docs/native-commands.md#environment-and-commands).
+
+[Earlier release · v0.1.0](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.0) · [Latest release · v0.1.1](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.1) · [Data sources and terms](data/LICENSE.md) · [All downloads](DOWNLOADS.md)
 
 ## Citation
 
-Cite the study using the manuscript title above. When citing code or the browser companion, include the [repository URL](https://github.com/M0M0KO/temporal-jacobians-companion) and the commit or release used.
+For the software, cite Jiatao Yan, [v0.1.1](https://github.com/M0M0KO/temporal-jacobians-companion/releases/tag/v0.1.1), using [CITATION.cff](CITATION.cff). If you use a different [tag or commit](docs/replay.md#version-history), cite that revision.
+
+First release · 2026-11-26 UTC
 
 ## License
 
-Code and software documentation are available under the [MIT License](LICENSE). Archived results in `source-data/` and their copies embedded in `index.html` retain the terms of their original source.
+The authors’ code is available under the [MIT License](LICENSE). See the [terms for data and figures](data/LICENSE.md). Third-party materials retain their original terms.
+
+## Contact
+
+For questions about reproduction, please open an [issue](https://github.com/M0M0KO/temporal-jacobians-companion/issues) with the software version, command, relevant figure or analysis and observed output. Please omit personal data and restricted materials.
